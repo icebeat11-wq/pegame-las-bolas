@@ -1,0 +1,180 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Test: Adhesivos y Sellantes (50 preguntas)</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;background:#f6f8fb;color:#111}
+  .container{max-width:900px;margin:32px auto;padding:20px;background:white;border-radius:12px;box-shadow:0 6px 18px rgba(20,30,50,0.08)}
+  h1{margin:0 0 12px;font-size:20px}
+  .meta{color:#556; margin-bottom:18px}
+  .question-box{padding:18px;border-radius:10px;border:1px solid #e6eef8;background:linear-gradient(180deg,#fff,#fbfeff)}
+  .qtext{font-weight:600;margin-bottom:12px}
+  .options{
+    display:flex;flex-direction:column;gap:10px;margin-bottom:14px
+  }
+  .opt{padding:12px;border-radius:8px;border:1px solid #dbeefc;cursor:pointer;background:white}
+  .opt.selected{border-color:#1e88e5;background:linear-gradient(90deg,#eaf4ff,#fff)}
+  .controls{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
+  button{background:#1e88e5;color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+  button.secondary{background:#eef4fb;color:#0b3a66}
+  .progress{height:10px;background:#eef4fb;border-radius:8px;margin-top:12px;overflow:hidden}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,#1e88e5,#4fb0ff);width:0%}
+  .result{text-align:center;padding:20px}
+  .small{font-size:13px;color:#556}
+  footer{text-align:center;margin-top:14px;color:#889}
+  @media (max-width:600px){.container{margin:12px;padding:12px}button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="container" role="main">
+  <h1>Test: Adhesivos y Sellantes — 50 preguntas</h1>
+  <div class="meta small">Basado en el material subrayado del PDF proporcionado. 3 opciones por pregunta. Responde y pulsa <strong>Enviar</strong> al final.</div>
+  <div id="app">
+    <div class="question-box" id="questionBox">
+      <div class="qtext" id="qtext"></div>
+      <div class="options" id="options"></div>
+      <div class="controls">
+        <div>
+          <button id="prevBtn" class="secondary">Anterior</button>
+          <button id="nextBtn" class="">Siguiente</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="small" id="qcount"></div>
+          <button id="submitBtn" style="background:#2e7d32">Enviar</button>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true" style="margin-top:12px"><i id="progressBar"></i></div>
+    </div>
+    <div id="result" class="result" style="display:none">
+      <h2 id="scoreTitle"></h2>
+      <p id="scoreText" class="small"></p>
+      <button id="reviewBtn">Revisar respuestas</button>
+      <button id="retryBtn" class="secondary">Reintentar</button>
+    </div>
+    <div id="review" style="display:none">
+      <h3>Revisión</h3>
+      <div id="reviewList"></div>
+      <button id="closeReview" class="secondary">Cerrar revisión</button>
+    </div>
+  </div>
+  <footer>Archivo generado por ChatGPT — Quiz offline</footer>
+</div>
+
+<script>
+const quiz = [{"question": "¿Cómo se llama la solidificación del adhesivo líquido o el endurecimiento de la unión pegada?", "options": ["Curado", "Secado", "Fusión"], "correctAnswer": "Curado"}, {"question": "¿Cómo se clasifican los adhesivos según sus características de curado?", "options": ["Reactivos, no reactivos y sensibles a presión", "Metálicos, cerámicos y plásticos", "Orgánicos, inorgánicos y mixtos"], "correctAnswer": "Reactivos, no reactivos y sensibles a presión"}, {"question": "¿Qué caracteriza a los adhesivos reactivos?", "options": ["Inician la reacción química al unirse las superficies", "Requieren curado con aire", "Solo se adhieren con calor"], "correctAnswer": "Inician la reacción química al unirse las superficies"}, {"question": "¿Qué define a los adhesivos no reactivos?", "options": ["El fabricante ya realizó la reacción química de los monómeros", "Se curan con presión", "Son sensibles a la humedad"], "correctAnswer": "El fabricante ya realizó la reacción química de los monómeros"}, {"question": "¿Cómo desarrollan adhesión los adhesivos sensibles a presión?", "options": ["Al aplicar presión entre las superficies", "Al calentar el material", "Al mezclar dos componentes"], "correctAnswer": "Al aplicar presión entre las superficies"}, {"question": "¿Qué materiales se consideran adhesivos naturales?", "options": ["Resinas, gelatinas y ceras", "Siliconas, epoxis y acrílicos", "Metales y polímeros"], "correctAnswer": "Resinas, gelatinas y ceras"}, {"question": "¿Qué tipo de adhesivos usan dos componentes (A y B) para formar un polímero?", "options": ["Reactivos sintéticos", "Acrílicos", "Poliuretanos"], "correctAnswer": "Reactivos sintéticos"}, {"question": "¿Qué caracteriza a los adhesivos estructurales?", "options": ["Soportan cargas estáticas y dinámicas", "Solo se usan en componentes decorativos", "Son fácilmente desmontables"], "correctAnswer": "Soportan cargas estáticas y dinámicas"}, {"question": "¿Qué tres propiedades debe cumplir un adhesivo estructural aeronáutico?", "options": ["Rigidez, tenacidad y flexibilidad", "Dureza, elasticidad y peso", "Conductividad, brillo y color"], "correctAnswer": "Rigidez, tenacidad y flexibilidad"}, {"question": "¿Cuáles son los principales tipos de adhesivos estructurales en aeronáutica?", "options": ["Epoxi, poliuretano y acrílicos", "Siliconas, ceras y aceites", "PVC, nylon y polietileno"], "correctAnswer": "Epoxi, poliuretano y acrílicos"}, {"question": "¿Qué temperatura de curado suele requerir un adhesivo epoxi estructural?", "options": ["Aproximadamente 150 ºC", "A temperatura ambiente", "A más de 300 ºC"], "correctAnswer": "Aproximadamente 150 ºC"}, {"question": "¿Cuál es una propiedad de los adhesivos epoxi?", "options": ["Alta resistencia al ambiente y la humedad", "Baja resistencia mecánica", "Curado instantáneo"], "correctAnswer": "Alta resistencia al ambiente y la humedad"}, {"question": "¿Qué elemento puede rociarse sobre adhesivos de poliuretano de un componente antes de pegar?", "options": ["Agua", "Aceite", "Disolvente"], "correctAnswer": "Agua"}, {"question": "¿Qué característica tienen los poliuretanos de dos componentes?", "options": ["Baja viscosidad y fácil mezclado", "Curado sin mezcla", "Necesitan luz UV"], "correctAnswer": "Baja viscosidad y fácil mezclado"}, {"question": "¿A qué familia pertenecen los 'superpegamentos'?", "options": ["Acrílicos", "Epoxi", "Fenólicos"], "correctAnswer": "Acrílicos"}, {"question": "¿Qué provoca el curado en los adhesivos acrílicos de monómeros similares?", "options": ["La humedad del aire", "El calor", "La presión"], "correctAnswer": "La humedad del aire"}, {"question": "¿Dónde se usan los adhesivos acrílicos en la industria aeronáutica?", "options": ["En componentes de aviónica y equipos electrónicos", "En las alas del avión", "En motores de combustión"], "correctAnswer": "En componentes de aviónica y equipos electrónicos"}, {"question": "¿Qué precaución debe tomarse al manipular adhesivos acrílicos?", "options": ["Evitar el contacto con la piel", "Calentarlos previamente", "Exponerlos a la luz solar"], "correctAnswer": "Evitar el contacto con la piel"}, {"question": "¿Qué característica tienen los adhesivos de metacrilato?", "options": ["Son transparentes y de curado rápido", "Son opacos y lentos", "No se adhieren a plásticos"], "correctAnswer": "Son transparentes y de curado rápido"}, {"question": "¿Qué tipo de adhesivos acrílicos no curan mientras están en contacto con el aire?", "options": ["Anaeróbicos", "Epoxi", "Fenólicos"], "correctAnswer": "Anaeróbicos"}, {"question": "¿Qué función cumplen los adhesivos anaeróbicos en las roscas de tornillos?", "options": ["Evitan el aflojamiento de la tuerca", "Aumentan la conductividad", "Facilitan el desmontaje"], "correctAnswer": "Evitan el aflojamiento de la tuerca"}, {"question": "¿Qué tipo de adhesivos se utilizan en aplicaciones estructurales de alta temperatura?", "options": ["Fenólicos, polibenzimidazoles, poliimidas y epoxi", "Siliconas y ceras", "Epoxi y acrílicos"], "correctAnswer": "Fenólicos, polibenzimidazoles, poliimidas y epoxi"}, {"question": "¿Qué sucede con la resistencia mecánica de los adhesivos al aumentar la temperatura?", "options": ["Disminuye", "Aumenta", "Permanece constante"], "correctAnswer": "Disminuye"}, {"question": "¿Qué efecto produce la contracción del pegamento durante el curado?", "options": ["Afecta la unión a altas temperaturas", "Aumenta la rigidez", "Reduce la humedad"], "correctAnswer": "Afecta la unión a altas temperaturas"}, {"question": "¿Qué formato de adhesivo requiere refrigeración y es más caro?", "options": ["En cinta", "En pasta", "En espuma"], "correctAnswer": "En cinta"}, {"question": "¿Qué ventaja tienen los adhesivos en cinta?", "options": ["No requieren mezclado previo", "Se pueden reutilizar", "No necesitan presión"], "correctAnswer": "No requieren mezclado previo"}, {"question": "¿Qué desventaja tienen los adhesivos en pasta respecto a los de cinta?", "options": ["Menor resistencia adhesiva", "Requieren refrigeración", "Curado más costoso"], "correctAnswer": "Menor resistencia adhesiva"}, {"question": "¿Qué se emplea para aplicar adhesivos en pasta?", "options": ["Espátula", "Pincel", "Rodillo"], "correctAnswer": "Espátula"}, {"question": "¿Qué característica distingue a los adhesivos de espuma?", "options": ["Expanden su volumen durante el curado", "Son metálicos", "No se usan en reparaciones"], "correctAnswer": "Expanden su volumen durante el curado"}, {"question": "¿Qué operación garantiza la correcta adhesión entre piezas?", "options": ["Tratamiento superficial", "Pintado", "Pulido"], "correctAnswer": "Tratamiento superficial"}, {"question": "¿Qué dos operaciones básicas comprende el tratamiento de superficies?", "options": ["Limpieza y desengrase", "Pulido y secado", "Secado y templado"], "correctAnswer": "Limpieza y desengrase"}, {"question": "¿Qué método de limpieza mecánica se usa para sustratos con espesor suficiente?", "options": ["Chorro de arena", "Lijado manual", "Cepillado"], "correctAnswer": "Chorro de arena"}, {"question": "¿Qué partículas abrasivas se pueden usar en el chorro de arena?", "options": ["Corindón, óxidos de aluminio, microesferas de cristal", "Arena fina, agua, aire", "Plomo, zinc, cobre"], "correctAnswer": "Corindón, óxidos de aluminio, microesferas de cristal"}, {"question": "¿Qué método es óptimo para reducir el espesor mínimo del metal?", "options": ["Esmerilado", "Granallado", "Pintado"], "correctAnswer": "Esmerilado"}, {"question": "¿Qué objetivo tienen los procesos químicos de limpieza?", "options": ["Mejorar las propiedades de mojabilidad y adhesión", "Eliminar la humedad", "Reducir el peso"], "correctAnswer": "Mejorar las propiedades de mojabilidad y adhesión"}, {"question": "¿Qué garantiza la operación de desengrase?", "options": ["La mojabilidad del adhesivo", "La reducción térmica", "La rigidez del material"], "correctAnswer": "La mojabilidad del adhesivo"}, {"question": "¿Qué tratamiento se aplica a las aleaciones de aluminio antes de la unión?", "options": ["Ataque con ácido crómico o fosfórico", "Pulido con cera", "Limpieza con acetona"], "correctAnswer": "Ataque con ácido crómico o fosfórico"}, {"question": "¿Qué alternativa moderna se utiliza en lugar del cromo por toxicidad?", "options": ["Química del circonio o titanio", "Fluoruros", "Níquel"], "correctAnswer": "Química del circonio o titanio"}, {"question": "¿Qué son los silanos?", "options": ["Agentes promotores de adhesión", "Disolventes de limpieza", "Selladores líquidos"], "correctAnswer": "Agentes promotores de adhesión"}, {"question": "¿Qué debe evitarse durante la mezcla del adhesivo?", "options": ["Incluir burbujas de aire", "El uso de espátula metálica", "La mezcla lenta"], "correctAnswer": "Incluir burbujas de aire"}, {"question": "¿Cuál es la humedad relativa máxima recomendada durante la aplicación?", "options": ["40 %", "60 %", "25 %"], "correctAnswer": "40 %"}, {"question": "¿Qué método de curado se prefiere salvo indicación contraria?", "options": ["En caliente", "En frío", "Por presión"], "correctAnswer": "En caliente"}, {"question": "¿Qué sucede si se excede el tiempo de aplicación del adhesivo?", "options": ["Disminuye la resistencia mecánica", "Aumenta la adherencia", "No afecta el resultado"], "correctAnswer": "Disminuye la resistencia mecánica"}, {"question": "¿Qué ocurre si no se respeta la proporción exacta entre los componentes A y B?", "options": ["Habrá moléculas sin reaccionar y menor resistencia", "El curado será más rápido", "Aumentará la viscosidad"], "correctAnswer": "Habrá moléculas sin reaccionar y menor resistencia"}, {"question": "¿Qué factores influyen en el curado completo de un adhesivo?", "options": ["Tiempo y temperatura", "Presión y color", "Luz y humedad"], "correctAnswer": "Tiempo y temperatura"}, {"question": "¿Qué tipo de unión es más económica pero poco usada en aviación?", "options": ["Junta de solape simple", "Unión escalonada", "Unión en bisel"], "correctAnswer": "Junta de solape simple"}, {"question": "¿Qué tipo de unión distribuye mejor la carga?", "options": ["En bisel o doble bisel", "De solape simple", "A tope"], "correctAnswer": "En bisel o doble bisel"}, {"question": "¿Qué tipo de unión ofrece mayor resistencia pero mayor coste de fabricación?", "options": ["Unión escalonada", "Solape simple", "Montura"], "correctAnswer": "Unión escalonada"}, {"question": "¿Cuáles son los dos tipos de fallos en uniones adhesivas?", "options": ["De adhesión y cohesión", "De torsión y fatiga", "De flexión y tensión"], "correctAnswer": "De adhesión y cohesión"}, {"question": "¿Qué fallo indica que la resistencia del enlace es mayor que la del adherente?", "options": ["Fallo cohesivo", "Fallo adhesivo", "Fallo térmico"], "correctAnswer": "Fallo cohesivo"}];
+
+let current = 0;
+let answers = new Array(quiz.length).fill(null);
+
+const qtext = document.getElementById('qtext');
+const optionsDiv = document.getElementById('options');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const submitBtn = document.getElementById('submitBtn');
+const qcount = document.getElementById('qcount');
+const progressBar = document.getElementById('progressBar');
+const resultDiv = document.getElementById('result');
+const questionBox = document.getElementById('questionBox');
+const scoreTitle = document.getElementById('scoreTitle');
+const scoreText = document.getElementById('scoreText');
+const reviewBtn = document.getElementById('reviewBtn');
+const retryBtn = document.getElementById('retryBtn');
+const reviewDiv = document.getElementById('review');
+const reviewList = document.getElementById('reviewList');
+const closeReview = document.getElementById('closeReview');
+
+function renderQuestion(i){
+  const item = quiz[i];
+  qtext.textContent = item.question;
+  optionsDiv.innerHTML = '';
+  item.options.forEach(opt=>{
+    const b = document.createElement('div');
+    b.className = 'opt';
+    b.tabIndex = 0;
+    b.textContent = opt;
+    b.onclick = ()=>{ selectOption(i,opt,b); };
+    b.onkeydown = (e)=>{ if(e.key==='Enter') selectOption(i,opt,b); };
+    if(answers[i]===opt) b.classList.add('selected');
+    optionsDiv.appendChild(b);
+  });
+  qcount.textContent = `${i+1} / ${quiz.length}`;
+  progressBar.style.width = `${Math.round(((i)/quiz.length)*100)}%`;
+  prevBtn.disabled = (i===0);
+  nextBtn.disabled = (i===quiz.length-1);
+}
+
+function selectOption(qIndex,opt,el){
+  answers[qIndex]=opt;
+  // mark selected visual
+  const children = optionsDiv.children;
+  for(let c of children) c.classList.remove('selected');
+  el.classList.add('selected');
+}
+
+prevBtn.addEventListener('click', ()=>{ if(current>0){ current--; renderQuestion(current);} });
+nextBtn.addEventListener('click', ()=>{ if(current<quiz.length-1){ current++; renderQuestion(current);} });
+
+submitBtn.addEventListener('click', ()=>{
+  // confirm all answered?
+  const unanswered = answers.reduce((acc,a,i)=> (a===null?acc.concat(i+1):acc),[]);
+  if(unanswered.length>0){
+    if(!confirm(`Hay ${unanswered.length} preguntas sin responder. ¿Deseas enviar de todas formas?`)) return;
+  }
+  // calculate score
+  let correct=0;
+  for(let i=0;i<quiz.length;i++){
+    if(answers[i]===quiz[i].correctAnswer) correct++;
+  }
+  questionBox.style.display='none';
+  resultDiv.style.display='block';
+  scoreTitle.textContent = `Has obtenido ${correct} / ${quiz.length}`;
+  const pct = Math.round((correct/quiz.length)*100);
+  scoreText.textContent = `Porcentaje: ${pct}%`;
+});
+
+retryBtn.addEventListener('click', ()=>{
+  answers = new Array(quiz.length).fill(null);
+  current = 0;
+  questionBox.style.display='block';
+  resultDiv.style.display='none';
+  reviewDiv.style.display='none';
+  renderQuestion(current);
+});
+
+reviewBtn.addEventListener('click', ()=>{
+  reviewDiv.style.display='block';
+  resultDiv.style.display='none';
+  reviewList.innerHTML='';
+  quiz.forEach((q,idx)=>{
+    const block = document.createElement('div');
+    block.style.borderBottom='1px solid #eef4fb';
+    block.style.padding='10px 0';
+    const qh = document.createElement('div');
+    qh.style.fontWeight='700';
+    qh.textContent = `${idx+1}. ${q.question}`;
+    const ua = document.createElement('div');
+    ua.className='small';
+    ua.textContent = `Tu respuesta: ${answers[idx]===null? '(sin responder)': answers[idx]}`;
+    const ca = document.createElement('div');
+    ca.className='small';
+    ca.textContent = `Respuesta correcta: ${q.correctAnswer}`;
+    block.appendChild(qh);
+    block.appendChild(ua);
+    block.appendChild(ca);
+    reviewList.appendChild(block);
+  });
+});
+
+closeReview.addEventListener('click', ()=>{
+  reviewDiv.style.display='none';
+  questionBox.style.display='block';
+});
+
+// initialize
+renderQuestion(current);
+</script>
+</body>
+</html>
